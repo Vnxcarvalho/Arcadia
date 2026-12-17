@@ -2848,6 +2848,7 @@ export const en = {
   'xterm.addMarkdownToGroupView': 'Add Markdown to group view',
   'xterm.openInFolder': 'Open in folder',
   'xterm.copy': 'Copy',
+  'xterm.scrollToBottom': 'Jump to the end',
   'xterm.openInBrowser': 'Open in browser',
   'xterm.openInApp': 'Open in app',
   'xterm.playInApp': 'Play in app',

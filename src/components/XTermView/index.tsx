@@ -3,6 +3,7 @@ import '@xterm/xterm/css/xterm.css'
 import type { Terminal } from '@xterm/xterm'
 import {
   AppWindow,
+  ArrowDown,
   Copy,
   ExternalLink,
   FolderOpen,
@@ -411,6 +412,46 @@ export function XTermView({
     navigateHistory,
   })
 
+  // Shows the jump-to-bottom button while the viewport is above the newest output, e.g. after a
+  // long `git pull` scrolled the history or the person scrolled up to read it.
+  const [scrolledUp, setScrolledUp] = useState(false)
+  useEffect(() => {
+    const terminal = terminalRef.current
+    if (!terminal) return
+    let frame: number | null = null
+    const update = () => {
+      frame = null
+      const buffer = terminal.buffer.active
+      setScrolledUp(buffer.viewportY < buffer.baseY)
+    }
+    const schedule = () => {
+      if (frame === null) frame = window.requestAnimationFrame(update)
+    }
+    const disposables = [
+      terminal.onScroll(schedule),
+      terminal.onWriteParsed(schedule),
+      terminal.onResize(schedule),
+      terminal.buffer.onBufferChange(schedule),
+    ]
+    // xterm does not report every wheel/scrollbar scroll through onScroll.
+    const viewport = containerRef.current?.querySelector<HTMLElement>('.xterm-viewport')
+    viewport?.addEventListener('scroll', schedule, { passive: true })
+    update()
+    return () => {
+      if (frame !== null) window.cancelAnimationFrame(frame)
+      disposables.forEach((disposable) => disposable.dispose())
+      viewport?.removeEventListener('scroll', schedule)
+      setScrolledUp(false)
+    }
+  }, [sessionPersistenceKey, retryKey])
+
+  const scrollToBottom = useCallback(() => {
+    const terminal = terminalRef.current
+    if (!terminal) return
+    terminal.scrollToBottom()
+    terminal.focus()
+  }, [])
+
   useEffect(() => {
     const terminal = terminalRef.current
     if (!terminal) return
@@ -469,6 +510,18 @@ export function XTermView({
         className={`${styles.host} ${dropActive ? styles.dropActive : ''}`}
         style={{ background: getXtermTheme(terminalTheme).background }}
       />
+      {scrolledUp && !bootLabel && !commandNotFound ? (
+        <button
+          type="button"
+          className={styles.scrollToBottom}
+          onClick={scrollToBottom}
+          onMouseDown={(event) => event.preventDefault()}
+          title={t('xterm.scrollToBottom')}
+          aria-label={t('xterm.scrollToBottom')}
+        >
+          <ArrowDown size={15} />
+        </button>
+      ) : null}
       {bootLabel && !commandNotFound ? (
         <div className={styles.bootOverlay}>
           <DotmCircular2

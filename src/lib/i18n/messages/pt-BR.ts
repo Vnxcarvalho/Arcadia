@@ -2882,6 +2882,7 @@ export const ptBR: Record<MessageKey, string> = {
   'xterm.addMarkdownToGroupView': 'Adicionar Markdown à view do grupo',
   'xterm.openInFolder': 'Abrir na pasta',
   'xterm.copy': 'Copiar',
+  'xterm.scrollToBottom': 'Ir para o final',
   'xterm.openInBrowser': 'Abrir no browser',
   'xterm.openInApp': 'Abrir no app',
   'xterm.playInApp': 'Reproduzir no app',

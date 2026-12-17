@@ -2515,6 +2515,7 @@ export const zhCN: Record<MessageKey, string> = {
   'xterm.addMarkdownToGroupView': '在组视图中添加 Markdown',
   'xterm.openInFolder': '在文件夹中打开',
   'xterm.copy': '复制',
+  'xterm.scrollToBottom': '跳到末尾',
   'xterm.openInBrowser': '在浏览器中打开',
   'xterm.openInApp': '在应用中打开',
   'xterm.playInApp': '在应用中播放',

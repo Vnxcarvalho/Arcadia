@@ -36,6 +36,8 @@ Mac synced through: `v1.7.0` (`80e44a3`)
 
 ## Unreleased
 
+- `pending` · `ui` · feat: jump-to-bottom button in terminals
+  - Files: `src/components/XTermView/index.tsx` (`scrolledUp` from `buffer.viewportY < buffer.baseY`, button calls `scrollToBottom()` and refocuses), `XTermView.module.css` (`.scrollToBottom`). The button shows only while the viewport is above the newest line of the normal buffer. No persisted data changes.
 - `pending` · `ui` · `c356cc9` feat: Antigravity teams, managed GitHub clones and Home polish
   - Files: this commit carries the entries listed below under Unreleased (team look, `alethe-team` queue and send, managed clones, own tab per project, Home and About changes, tutorials removal).
 - `pending` · `ui` · feat: tmux-style appearance for an Antigravity team

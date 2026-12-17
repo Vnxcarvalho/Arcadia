@@ -11,6 +11,9 @@ Notable user-facing changes to **Arcadia** are documented here. The format is ba
 ## [Unreleased]
 
 ### Added
+- **Jump to the end of a terminal.** When a terminal is scrolled away from its newest output (after a
+  long `git pull`, or when you scroll up to read), an arrow button appears in the bottom-right corner
+  and takes you back to the end. Works in shells and in every agent terminal, Antigravity included.
 - **An Antigravity team looks like a tmux session.** Each pane of the team is numbered and named
   (`1 · lead`, `2 · front`, `3 · back`), has its own colour on the border and the title, and shows
   what the agent is doing (working, ready, ended). Under the team there is a status line with the
