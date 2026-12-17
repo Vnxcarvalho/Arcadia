@@ -1459,6 +1459,8 @@ export const en = {
     'Alethe is now Arcadia: a new name, a new logo and new installer artwork. Your projects, profiles and settings stay where they are.',
   'whatsNew.v177.note2':
     'The Arcadia logo is now the default app icon and profile picture. The Elite artwork icons are gone; the Elite colour themes stay.',
+  'whatsNew.v1720.note1':
+    'The terminal scrollbar can be clicked and dragged again: the text area no longer grows over it.',
   'whatsNew.v1719.note1':
     'A terminal scrolled away from its newest output, after a long git pull or when you scroll up to read, shows an arrow in the bottom-right corner that takes you back to the end. Works in shells and every agent, Antigravity included.',
   'whatsNew.v1718.note1':

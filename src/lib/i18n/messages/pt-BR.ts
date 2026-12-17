@@ -1486,6 +1486,8 @@ export const ptBR: Record<MessageKey, string> = {
     'O Alethe agora é Arcadia: novo nome, nova logo e nova arte do instalador. Seus projetos, perfis e configurações continuam onde estão.',
   'whatsNew.v177.note2':
     'A logo do Arcadia agora é o ícone do app e a foto de perfil padrão. Os ícones da arte Elite foram removidos; os temas de cores Elite continuam.',
+  'whatsNew.v1720.note1':
+    'A barra de rolagem do terminal pode ser clicada e arrastada de novo: a área de texto não fica mais por cima dela.',
   'whatsNew.v1719.note1':
     'Um terminal que saiu da última saída, depois de um git pull longo ou quando você rola para cima para ler, mostra uma setinha no canto inferior direito que leva de volta ao final. Vale para shells e todos os agentes, incluindo o Antigravity.',
   'whatsNew.v1718.note1':
