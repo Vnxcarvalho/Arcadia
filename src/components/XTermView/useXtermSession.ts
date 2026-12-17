@@ -393,7 +393,12 @@ export function useXtermSession(params: {
 
     terminal.loadAddon(new Unicode11Addon())
     terminal.unicode.activeVersion = '11'
-    terminal.open(container)
+    // The fit addon measures the element xterm is opened in with getComputedStyle, which under
+    // border-box includes padding. Opening in the unpadded surface keeps the rendered rows from
+    // growing over the scrollbar, which then could not be clicked.
+    terminal.open(
+      container.querySelector<HTMLElement>(':scope > [data-terminal-surface]') ?? container,
+    )
     const releaseTextareaClean = terminal.textarea
       ? keepTerminalTextareaClean(terminal.textarea)
       : () => {}

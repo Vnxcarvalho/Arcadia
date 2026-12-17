@@ -36,6 +36,8 @@ Mac synced through: `v1.7.0` (`80e44a3`)
 
 ## Unreleased
 
+- `skip` (xterm.js fit measurement; the Mac terminal is native) · `ui` · fix: keep the terminal text from covering its scrollbar
+  - Files: `src/components/XTermView/index.tsx` (unpadded `[data-terminal-surface]` inside the padded host), `useXtermSession.ts` (`terminal.open` on the surface), `XTermView.module.css`. No persisted data changes.
 - `pending` · `ui` · feat: jump-to-bottom button in terminals
   - Files: `src/components/XTermView/index.tsx` (`scrolledUp` from `buffer.viewportY < buffer.baseY`, button calls `scrollToBottom()` and refocuses), `XTermView.module.css` (`.scrollToBottom`). The button shows only while the viewport is above the newest line of the normal buffer. No persisted data changes.
 - `pending` · `ui` · `c356cc9` feat: Antigravity teams, managed GitHub clones and Home polish

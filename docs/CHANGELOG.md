@@ -34,6 +34,10 @@ Notable user-facing changes to **Arcadia** are documented here. The format is ba
 > `[Unreleased]` in the same task. During a release, `[Unreleased]` becomes the new
 > dated version and a new empty `[Unreleased]` section is added at the top.
 
+### Fixed
+- **The terminal scrollbar can be clicked and dragged again.** The terminal sized its text area
+  14 px wider than the space it had, so the text layer covered the scrollbar and took its clicks.
+
 ## [Unreleased]
 
 ), still waits for you.

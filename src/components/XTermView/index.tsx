@@ -509,7 +509,9 @@ export function XTermView({
         ref={containerRef}
         className={`${styles.host} ${dropActive ? styles.dropActive : ''}`}
         style={{ background: getXtermTheme(terminalTheme).background }}
-      />
+      >
+        <div className={styles.surface} data-terminal-surface />
+      </div>
       {scrolledUp && !bootLabel && !commandNotFound ? (
         <button
           type="button"
