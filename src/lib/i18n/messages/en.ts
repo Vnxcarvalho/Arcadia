@@ -1464,6 +1464,8 @@ export const en = {
     'Alethe is now Arcadia: a new name, a new logo and new installer artwork. Your projects, profiles and settings stay where they are.',
   'whatsNew.v177.note2':
     'The Arcadia logo is now the default app icon and profile picture. The Elite artwork icons are gone; the Elite colour themes stay.',
+  'whatsNew.v1722.note1':
+    'The profile bar at the bottom of the sidebar shows the author signature next to the settings button, with a link to the GitHub profile.',
   'whatsNew.v1721.note1':
     'Terminal autocomplete (experimental, on by default): PowerShell and CMD terminals list the files and folders that match the path you type, for example after cd. Arrows pick, Tab or Enter completes, and after a folder its contents show next. Turn it off in Features.',
   'whatsNew.v1721.note2':

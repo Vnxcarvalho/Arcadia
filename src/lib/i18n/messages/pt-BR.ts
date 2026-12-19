@@ -1491,6 +1491,8 @@ export const ptBR: Record<MessageKey, string> = {
     'O Alethe agora é Arcadia: novo nome, nova logo e nova arte do instalador. Seus projetos, perfis e configurações continuam onde estão.',
   'whatsNew.v177.note2':
     'A logo do Arcadia agora é o ícone do app e a foto de perfil padrão. Os ícones da arte Elite foram removidos; os temas de cores Elite continuam.',
+  'whatsNew.v1722.note1':
+    'A barra de perfil no fim da barra lateral mostra a assinatura do autor ao lado do botão de configurações, com link para o perfil no GitHub.',
   'whatsNew.v1721.note1':
     'Autocomplete no terminal (experimental, ligado por padrão): terminais PowerShell e CMD listam os arquivos e pastas que combinam com o caminho digitado, por exemplo depois de cd. As setas escolhem, Tab ou Enter completa, e depois de uma pasta o conteúdo dela aparece em seguida. Dá para desligar em Features.',
   'whatsNew.v1721.note2':

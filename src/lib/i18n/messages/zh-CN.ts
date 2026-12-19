@@ -1245,6 +1245,8 @@ export const zhCN: Record<MessageKey, string> = {
     'Alethe 现在叫 Arcadia：全新的名称、标志和安装程序图案。你的项目、配置文件和设置保持不变。',
   'whatsNew.v177.note2':
     'Arcadia 标志现在是默认的应用图标和个人资料头像。Elite 插画图标已移除，Elite 配色主题保留。',
+  'whatsNew.v1722.note1':
+    '侧边栏底部的个人资料栏在设置按钮旁显示作者签名，并附有 GitHub 主页链接。',
   'whatsNew.v1721.note1':
     '终端自动补全（实验性，默认开启）：PowerShell 和 CMD 终端会列出与你输入的路径匹配的文件和文件夹，例如在 cd 之后。方向键选择，Tab 或 Enter 补全，补全文件夹后会接着显示其内容。可在功能中关闭。',
   'whatsNew.v1721.note2': '新增 CMD 终端，用于 Windows 命令提示符。Shell 终端现在称为 PowerShell。',
