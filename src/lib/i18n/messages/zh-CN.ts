@@ -1245,6 +1245,12 @@ export const zhCN: Record<MessageKey, string> = {
     'Alethe 现在叫 Arcadia：全新的名称、标志和安装程序图案。你的项目、配置文件和设置保持不变。',
   'whatsNew.v177.note2':
     'Arcadia 标志现在是默认的应用图标和个人资料头像。Elite 插画图标已移除，Elite 配色主题保留。',
+  'whatsNew.v1721.note1':
+    '终端自动补全（实验性，默认开启）：PowerShell 和 CMD 终端会列出与你输入的路径匹配的文件和文件夹，例如在 cd 之后。方向键选择，Tab 或 Enter 补全，补全文件夹后会接着显示其内容。可在功能中关闭。',
+  'whatsNew.v1721.note2': '新增 CMD 终端，用于 Windows 命令提示符。Shell 终端现在称为 PowerShell。',
+  'whatsNew.v1721.note3':
+    'WSL 终端类型已移除：已保存的 WSL 标签页会以 PowerShell 重新打开。启用 WSL 集成时，WSL 发行版中的文件夹仍会打开该发行版的 Shell。',
+  'whatsNew.v1721.note4': '主页和“偏好设置 › 关于”现在显示作者签名，并附有 GitHub 主页链接。',
   'whatsNew.v1720.note1': '终端滚动条可以再次点击和拖动：文本区域不再覆盖它。',
   'whatsNew.v1719.note1':
     '当终端离开最新输出（例如长时间的 git pull 之后，或你向上滚动阅读时），右下角会显示一个箭头，点击即可回到末尾。适用于 Shell 和所有智能体，包括 Antigravity。',

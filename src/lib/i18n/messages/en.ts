@@ -1464,6 +1464,14 @@ export const en = {
     'Alethe is now Arcadia: a new name, a new logo and new installer artwork. Your projects, profiles and settings stay where they are.',
   'whatsNew.v177.note2':
     'The Arcadia logo is now the default app icon and profile picture. The Elite artwork icons are gone; the Elite colour themes stay.',
+  'whatsNew.v1721.note1':
+    'Terminal autocomplete (experimental, on by default): PowerShell and CMD terminals list the files and folders that match the path you type, for example after cd. Arrows pick, Tab or Enter completes, and after a folder its contents show next. Turn it off in Features.',
+  'whatsNew.v1721.note2':
+    'New CMD terminal for the Windows Command Prompt. The Shell terminal is now called PowerShell.',
+  'whatsNew.v1721.note3':
+    "The WSL terminal type is gone: saved WSL tabs reopen as PowerShell. Folders inside a WSL distro still open the distro's shell while WSL integration is on.",
+  'whatsNew.v1721.note4':
+    "Home and Preferences › About now show the author's signature, with a link to the GitHub profile.",
   'whatsNew.v1720.note1':
     'The terminal scrollbar can be clicked and dragged again: the text area no longer grows over it.',
   'whatsNew.v1719.note1':

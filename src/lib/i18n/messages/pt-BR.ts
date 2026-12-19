@@ -1491,6 +1491,14 @@ export const ptBR: Record<MessageKey, string> = {
     'O Alethe agora é Arcadia: novo nome, nova logo e nova arte do instalador. Seus projetos, perfis e configurações continuam onde estão.',
   'whatsNew.v177.note2':
     'A logo do Arcadia agora é o ícone do app e a foto de perfil padrão. Os ícones da arte Elite foram removidos; os temas de cores Elite continuam.',
+  'whatsNew.v1721.note1':
+    'Autocomplete no terminal (experimental, ligado por padrão): terminais PowerShell e CMD listam os arquivos e pastas que combinam com o caminho digitado, por exemplo depois de cd. As setas escolhem, Tab ou Enter completa, e depois de uma pasta o conteúdo dela aparece em seguida. Dá para desligar em Features.',
+  'whatsNew.v1721.note2':
+    'Novo terminal CMD para o Prompt de Comando do Windows. O terminal Shell agora se chama PowerShell.',
+  'whatsNew.v1721.note3':
+    'O tipo de terminal WSL foi removido: abas WSL salvas reabrem como PowerShell. Pastas dentro de uma distro WSL continuam abrindo o shell da distro enquanto a integração com o WSL estiver ligada.',
+  'whatsNew.v1721.note4':
+    'A tela inicial e Preferências › Sobre agora mostram a assinatura do autor, com link para o perfil no GitHub.',
   'whatsNew.v1720.note1':
     'A barra de rolagem do terminal pode ser clicada e arrastada de novo: a área de texto não fica mais por cima dela.',
   'whatsNew.v1719.note1':
