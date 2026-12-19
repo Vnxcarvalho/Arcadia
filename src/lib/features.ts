@@ -76,6 +76,13 @@ export const FEATURES: readonly FeatureDefinition[] = [
     keywordsKey: 'features.agentTeams.keywords',
     secondary: true,
   },
+  {
+    id: 'terminalAutocomplete',
+    titleKey: 'features.terminalAutocomplete.title',
+    descriptionKey: 'features.terminalAutocomplete.description',
+    keywordsKey: 'features.terminalAutocomplete.keywords',
+    secondary: true,
+  },
 ]
 
 type StoredFeaturePreferences = {
@@ -132,6 +139,8 @@ export function normalizeEnabledFeatures(
       agentsPanel: raw.enabledFeatures.agentsPanel ?? true,
       // Opt-in: puts a tmux stand-in on every terminal's PATH so Claude Code teams open as panes.
       agentTeams: raw.enabledFeatures.agentTeams ?? false,
+      // On by default, also for profiles saved before it existed; an explicit "off" is kept.
+      terminalAutocomplete: raw.enabledFeatures.terminalAutocomplete ?? true,
     }
   }
   return {
@@ -146,5 +155,6 @@ export function normalizeEnabledFeatures(
     wsl: true,
     agentsPanel: true,
     agentTeams: false,
+    terminalAutocomplete: true,
   }
 }

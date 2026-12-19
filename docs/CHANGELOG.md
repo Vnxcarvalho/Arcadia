@@ -11,6 +11,17 @@ Notable user-facing changes to **Arcadia** are documented here. The format is ba
 ## [Unreleased]
 
 ### Added
+- **CMD terminal.** A new terminal type opens the Windows Command Prompt (`cmd.exe`). On Windows the
+  Shell terminal is now labelled **PowerShell**, which is the one with path autocomplete.
+- **Terminal autocomplete (experimental).** On by default: PowerShell and CMD terminals show the
+  files and folders that match the path you are typing, for example after `cd`. Arrows pick an entry
+  and Tab or Enter completes it. After a folder, its contents show next with nothing picked, so Enter
+  runs the command unless you pick another entry first. Esc closes the list. `cd` lists folders
+  only. In CMD, names with spaces are completed in double quotes, and the prompt keeps its default
+  `C:\folder>` look, replacing a custom `PROMPT`. Turn it off in Features under *Terminal
+  autocomplete*; the change applies to terminals opened afterwards.
+- **Author signature.** The Home footer and Preferences › About now show "Authored by Alan Carvalho ·
+  vnxcarvalho". The GitHub handle opens the author's profile.
 - **Jump to the end of a terminal.** When a terminal is scrolled away from its newest output (after a
   long `git pull`, or when you scroll up to read), an arrow button appears in the bottom-right corner
   and takes you back to the end. Works in shells and in every agent terminal, Antigravity included.
@@ -37,6 +48,11 @@ Notable user-facing changes to **Arcadia** are documented here. The format is ba
 ### Fixed
 - **The terminal scrollbar can be clicked and dragged again.** The terminal sized its text area
   14 px wider than the space it had, so the text layer covered the scrollbar and took its clicks.
+
+### Removed
+- **WSL terminal type.** Saved WSL tabs reopen as PowerShell. A folder inside a WSL distro still opens
+  the distro's shell and its CLIs while *WSL integration* is on.
+
 
 ## [Unreleased]
 

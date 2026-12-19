@@ -25,7 +25,7 @@ import controls from './controls.module.css'
 
 const ICONS: Record<BuiltinAgentType, LucideIcon> = {
   shell: Terminal,
-  wsl: Terminal,
+  cmd: Terminal,
   claude: Sparkles,
   codex: Code2,
   copilot: Bot,

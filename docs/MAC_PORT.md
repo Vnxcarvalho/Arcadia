@@ -36,6 +36,11 @@ Mac synced through: `v1.7.0` (`80e44a3`)
 
 ## Unreleased
 
+- `pending` · `contract` · feat: terminal path autocomplete, CMD terminal and author signature
+  - Autocomplete files: `src/components/XTermView/terminalAutocomplete.ts` (parsing, popup controller, Enter/Tab rules), `src-tauri/src/shell_integration.rs` + `src-tauri/assets/shell-integration/powershell.ps1` (PowerShell prompt hook reporting cwd and prompt text via OSC 633 `P;ArcadiaCwd=` / `P;ArcadiaPrompt=`, base64 UTF-8; CMD gets `PROMPT=$P$G$E]633;P;ArcadiaCmdCwd=$P$E\\`, folder as plain text). On the Mac, the equivalent would target zsh.
+  - CMD files: `src/lib/types.ts` (`BuiltinAgentType`: `cmd` replaces `wsl`; `cmd` is Windows-only), `src/lib/ptyLaunchTarget.ts`, `src/stores/projectsStore.migrations.ts`, `src-tauri/src/pty.rs` (bare launcher override resolved on PATH).
+  - Signature files: `src/components/AuthorSignature/index.tsx`, `src/components/HomeView/index.tsx` (footer), `src/components/modals/preferences/AboutPage.tsx`.
+  - Contract: new `enabledFeatures.terminalAutocomplete` flag in `projects.json` preferences (defaults to `true` when missing; an explicit `false` is kept). Tabs with `type: "wsl"` are rewritten to `"shell"`; `enabledAgents.wsl` and `cliPaths.wsl` are dropped; `cmd` is a new tab type the Mac app must accept (and can ignore, as it is Windows-only).
 - `skip` (xterm.js fit measurement; the Mac terminal is native) · `ui` · fix: keep the terminal text from covering its scrollbar
   - Files: `src/components/XTermView/index.tsx` (unpadded `[data-terminal-surface]` inside the padded host), `useXtermSession.ts` (`terminal.open` on the surface), `XTermView.module.css`. No persisted data changes.
 - `pending` · `ui` · feat: jump-to-bottom button in terminals

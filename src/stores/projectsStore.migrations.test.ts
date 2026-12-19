@@ -5,7 +5,12 @@ import {
   DEFAULT_TERMINAL_FONT_FAMILY,
   EMPTY_PROJECTS_FILE,
 } from '../lib/types'
-import { migrate, normalizePreferences, normalizeTodos } from './projectsStore.migrations'
+import {
+  migrate,
+  migrateRemovedTerminalTypes,
+  normalizePreferences,
+  normalizeTodos,
+} from './projectsStore.migrations'
 
 describe('preference normalization', () => {
   it('preserves persisted sidebar visibility and widths', () => {
@@ -574,5 +579,39 @@ describe('projects file migration', () => {
       antigravity: true,
       kimi: true,
     })
+  })
+})
+
+describe('removed WSL terminal type', () => {
+  it('reopens saved WSL tabs as the default shell', () => {
+    const tab = (id: string, type: string) => ({ id, type, name: '', cwd: 'C:\\', ptyId: null })
+    const project = {
+      id: 'p',
+      name: 'p',
+      path: 'C:\\',
+      terminals: [
+        {
+          id: 't',
+          name: 't',
+          cwd: 'C:\\',
+          activeTabId: 'a',
+          disabled: false,
+          laneVisible: null,
+          tabs: [tab('a', 'wsl'), tab('b', 'claude')],
+        },
+      ],
+    }
+    const migrated = migrateRemovedTerminalTypes(project as never)
+    expect(migrated.terminals[0].tabs.map((item) => item.type)).toEqual(['shell', 'claude'])
+  })
+
+  it('drops the WSL agent toggle and retargets the last terminal preset', () => {
+    const preferences = normalizePreferences({
+      ...DEFAULT_PREFERENCES,
+      enabledAgents: { ...DEFAULT_PREFERENCES.enabledAgents, wsl: false },
+      lastTerminalCreation: { name: 'x', cwd: 'C:\\', firstTab: { type: 'wsl', cwd: 'C:\\' } },
+    } as never)
+    expect('wsl' in preferences.enabledAgents).toBe(false)
+    expect(preferences.lastTerminalCreation?.firstTab.type).toBe('shell')
   })
 })

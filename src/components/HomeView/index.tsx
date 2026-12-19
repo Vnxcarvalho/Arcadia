@@ -33,6 +33,7 @@ import { getProjectDefaultCwd, useProjectsStore } from '../../stores/projectsSto
 import { useUiStore } from '../../stores/uiStore'
 import { resolveUnrestrictedFlag } from '../../lib/agentProviders'
 import type { AgentType, BuiltinAgentType, Project } from '../../lib/types'
+import { AuthorSignature } from '../AuthorSignature'
 import { AgentIcon } from '../icons/AgentIcons'
 import { ToastKindIcon } from '../ToastKindIcon'
 import { Avatar } from '../ui/Avatar'
@@ -74,7 +75,7 @@ const NOTIF_AGENT_CLASS: Record<BuiltinAgentType, string> = {
   cursor: styles.notifCursor,
   antigravity: styles.notifAntigravity,
   shell: styles.notifShell,
-  wsl: styles.notifShell,
+  cmd: styles.notifShell,
   opencode: styles.notifOpencode,
   freebuff: styles.notifFreebuff,
   mimo: styles.notifMimo,
@@ -609,6 +610,7 @@ export function HomeView() {
             onClick={() => void openInBrowser(RELEASES_URL)}
           />
         </div>
+        <AuthorSignature className={styles.footerSignature} />
         <div className={styles.footerShortcuts}>
           <FooterShortcut
             keys={formatShortcut('Ctrl+P')}

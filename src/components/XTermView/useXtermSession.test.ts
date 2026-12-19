@@ -134,6 +134,8 @@ function params(): Parameters<typeof useXtermSession>[0] {
     setLinkActions: vi.fn(),
     setRetryKey: vi.fn(),
     setDropActive: vi.fn(),
+    autocompleteRef: { current: null },
+    setAutocomplete: vi.fn(),
     showLinkActionsMenu: vi.fn(),
     recordPromptInput: () => false,
     navigateHistory: vi.fn(),

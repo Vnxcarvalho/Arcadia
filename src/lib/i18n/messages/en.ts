@@ -90,8 +90,8 @@ export const en = {
   'walkthrough.appearanceFooter': 'Applies instantly · also in Preferences.',
 
   /* ---- agents ---- */
-  'agent.shell.desc': 'PowerShell · cmd',
-  'agent.wsl.desc': 'Windows Subsystem for Linux',
+  'agent.shell.desc': 'PowerShell',
+  'agent.cmd.desc': 'Windows Command Prompt',
   'agent.claude.desc': 'Anthropic CLI',
   'agent.codex.desc': 'OpenAI CLI',
   'agent.copilot.desc': 'GitHub CLI agent',
@@ -687,6 +687,11 @@ export const en = {
   'features.agentTeams.description':
     'Lets Claude Code agent teams open one terminal per teammate in the project, with the leader on the left and the team on the right. Arcadia gives Claude Code terminals and plain shells its own tmux. Antigravity terminals get an alethe-team command instead, so you can ask them to open a team; Codex, OpenCode and the other agents are left untouched. It takes effect in terminals opened after you turn it on. Closing the leader closes its team.',
   'features.agentTeams.keywords': 'agent teams claude code teammates tmux panes swarm parallel',
+  'features.terminalAutocomplete.title': 'Terminal autocomplete (experimental)',
+  'features.terminalAutocomplete.description':
+    'Shows a list of matching files and folders as you type a path in a PowerShell or CMD terminal, such as after cd. Arrows pick an entry and Tab or Enter completes it. After a folder, its contents show next with nothing picked, so Enter runs the command unless you pick another entry. Esc closes the list. To know the current folder, Arcadia loads a small prompt hook into PowerShell and sets the prompt of CMD (which replaces a custom PROMPT). On by default. Changes take effect in terminals opened afterwards.',
+  'features.terminalAutocomplete.keywords':
+    'autocomplete suggestions completion path cd tab powershell cmd terminal intellisense',
   'features.wsl.title': 'WSL integration',
   'features.wsl.description':
     'On Windows, a folder inside a WSL distro opens the distro\u2019s own shell, runs the CLI installed there and resumes the sessions stored there. Turn it off to treat every folder as a Windows one.',
@@ -2852,6 +2857,8 @@ export const en = {
   'xterm.addMarkdownToGroupView': 'Add Markdown to group view',
   'xterm.openInFolder': 'Open in folder',
   'xterm.copy': 'Copy',
+  'xterm.autocompleteLabel': 'Path suggestions',
+  'xterm.autocompleteFolder': 'folder',
   'xterm.scrollToBottom': 'Jump to the end',
   'xterm.openInBrowser': 'Open in browser',
   'xterm.openInApp': 'Open in app',
@@ -2977,6 +2984,8 @@ export const en = {
   'prefs.aboutCreatorTitle': 'Made by',
   'prefs.aboutCreatorDesc': 'Arcadia is designed, built, and maintained by one developer.',
   'prefs.aboutCreatorPhotoAlt': 'Alan Carvalho',
+  'signature.authoredBy': 'Authored by {name}',
+  'signature.openGithub': 'Open GitHub profile',
   'prefs.aboutCreatorRole': 'Creator and maintainer',
   'prefs.aboutCreatorBio': 'Builds and maintains Arcadia, for people who work with coding agents.',
   'prefs.aboutOlderTitle': 'Older versions',

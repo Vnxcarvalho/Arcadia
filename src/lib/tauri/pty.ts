@@ -21,6 +21,8 @@ export type SpawnPtyArgs = {
    * rather than guessing when the work finished.
    */
   commandLine?: string
+  /** Loads Arcadia's prompt hook into a plain PowerShell (experimental terminal autocomplete). */
+  shellIntegration?: boolean
 }
 
 export async function spawnPty(args: SpawnPtyArgs): Promise<{ id: string }> {
@@ -35,6 +37,7 @@ export async function spawnPty(args: SpawnPtyArgs): Promise<{ id: string }> {
     launcherOverride: args.launcherOverride,
     env: args.env,
     commandLine: args.commandLine,
+    shellIntegration: args.shellIntegration,
   })
 }
 
@@ -140,6 +143,7 @@ export async function restartPty(args: SpawnPtyArgs & { id: string }): Promise<{
     runAsAdmin: args.runAsAdmin,
     launcherOverride: args.launcherOverride,
     env: args.env,
+    shellIntegration: args.shellIntegration,
   })
 }
 

@@ -13,6 +13,7 @@ import {
 import { useEffect, useState } from 'react'
 
 import creatorPhoto from '../../../assets/theme-icons/new-logo-Arcadia.png'
+import { AuthorSignature } from '../../AuthorSignature'
 import { announceBackup, exportProfileState } from '../../../lib/backup'
 import { CURRENT_VERSION, formatReleaseDate } from '../../../lib/changelogData'
 import { saveFile } from '../../../lib/dialog'
@@ -57,6 +58,9 @@ export function AboutPage() {
       <UpdatesSection version={version} />
       <OlderVersionsSection version={version} />
       <InfoSection />
+      <div className={about.signatureRow}>
+        <AuthorSignature />
+      </div>
     </>
   )
 }

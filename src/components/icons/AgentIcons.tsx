@@ -26,6 +26,24 @@ export function ShellIcon({ size = 16 }: { size?: number }) {
   )
 }
 
+/** The Command Prompt: a console window with a prompt. */
+export function CmdIcon({ size = 16 }: { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.3"
+    >
+      <rect x="1.75" y="2.75" width="12.5" height="10.5" rx="1.5" />
+      <path d="M4.5 6.5l2 1.75-2 1.75" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M8 10h3.5" strokeLinecap="round" />
+    </svg>
+  )
+}
+
 export function WslIcon({ size = 16 }: { size?: number }) {
   return (
     <svg
@@ -199,7 +217,7 @@ export function AgentIcon({
   theme: Theme
 }) {
   if (type === 'shell') return <ShellIcon size={size} />
-  if (type === 'wsl') return <WslIcon size={size} />
+  if (type === 'cmd') return <CmdIcon size={size} />
   if (type === 'claude') return <ClaudeIcon size={size} />
   if (type === 'codex') return <CodexIcon size={size} />
   if (type === 'copilot') return <CopilotIcon size={size} />

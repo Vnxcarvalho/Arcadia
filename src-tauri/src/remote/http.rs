@@ -614,7 +614,7 @@ fn handle_api(
                 r#"{"error":"This terminal is not available remotely"}"#,
             );
         };
-        if agent == "shell" && !hub.shell_input_allowed() {
+        if (agent == "shell" || agent == "cmd") && !hub.shell_input_allowed() {
             return respond(
                 stream,
                 403,

@@ -21,7 +21,7 @@ import {
   reconcileGridLayout,
 } from '../../lib/gridLayout'
 import { useT } from '../../lib/i18n'
-import { formatShortcut } from '../../lib/platform'
+import { formatShortcut, isWindows } from '../../lib/platform'
 import type {
   AgentType,
   GridLayout,
@@ -907,7 +907,15 @@ function NoWorkspace({
   const quickAgents = useMemo(
     () =>
       (
-        ['claude', 'codex', 'cursor', 'antigravity', 'opencode', 'shell', 'wsl'] as AgentType[]
+        [
+          'claude',
+          'codex',
+          'cursor',
+          'antigravity',
+          'opencode',
+          'shell',
+          ...(isWindows() ? ['cmd'] : []),
+        ] as AgentType[]
       ).filter((agent) => enabledAgents[agent]),
     [enabledAgents],
   )

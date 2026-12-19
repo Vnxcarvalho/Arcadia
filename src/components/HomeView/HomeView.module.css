@@ -1836,6 +1836,11 @@
   color: var(--fg-muted);
 }
 
+.footerSignature {
+  flex: 1;
+  min-width: 0;
+}
+
 /* ---------- time analytics ---------- */
 .timeAnalytics {
   overflow: hidden;
@@ -2823,6 +2828,9 @@
   }
   .footerShortcuts {
     display: none;
+  }
+  .footerSignature {
+    flex: none;
   }
   .footerLinks {
     flex-wrap: wrap;

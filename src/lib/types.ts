@@ -1,7 +1,9 @@
+import { isWindows } from './platform'
+
 /** Agent providers that ship with the app; their data lives in this file. */
 export type BuiltinAgentType =
   | 'shell'
-  | 'wsl'
+  | 'cmd'
   | 'claude'
   | 'codex'
   | 'copilot'
@@ -39,8 +41,9 @@ export const AGENT_TYPE_LABELS: Record<BuiltinAgentType, string> = {
   kimi: 'Kimi Code',
   grok: 'Grok Build',
   codewhale: 'Codewhale',
-  shell: 'Shell',
-  wsl: 'WSL',
+  // A plain shell tab opens PowerShell on Windows and the login shell elsewhere.
+  shell: isWindows() ? 'PowerShell' : 'Shell',
+  cmd: 'CMD',
 }
 
 export const ALL_AGENT_TYPES: BuiltinAgentType[] = [
@@ -57,18 +60,20 @@ export const ALL_AGENT_TYPES: BuiltinAgentType[] = [
   'grok',
   'codewhale',
   'shell',
-  'wsl',
+  // The Command Prompt exists only on Windows.
+  ...(isWindows() ? (['cmd'] as const) : []),
 ]
 
 /** Types that open a plain shell — no agent CLI session semantics. */
 export function isShellAgentType(agent: AgentType): boolean {
-  return agent === 'shell' || agent === 'wsl'
+  return agent === 'shell' || agent === 'cmd'
 }
 
 /** Built-in CLI binary, when it differs from the agent id. */
 const BUILTIN_CLI_COMMANDS: Partial<Record<BuiltinAgentType, string | null>> = {
   shell: null,
-  wsl: 'wsl.exe',
+  // Opened directly as the tab's shell (see `ptyLaunchTarget`), not through a CLI launcher.
+  cmd: null,
   antigravity: 'agy',
   cursor: 'cursor-agent',
   kiro: 'kiro-cli',
@@ -183,6 +188,7 @@ export type FeatureId =
   | 'wsl'
   | 'agentsPanel'
   | 'agentTeams'
+  | 'terminalAutocomplete'
 
 export type TodoItem = {
   id: string
@@ -255,7 +261,7 @@ export type AgentRuntimeProfile = 'full' | 'lean' | 'diagnostic'
 /** Unrestricted-mode flag per agent (skip permissions / approvals). */
 export const UNRESTRICTED_FLAG: Record<BuiltinAgentType, string | null> = {
   shell: null,
-  wsl: null,
+  cmd: null,
   claude: '--dangerously-skip-permissions',
   codex: '--dangerously-bypass-approvals-and-sandbox',
   copilot: '--allow-all',
@@ -962,7 +968,7 @@ export const DEFAULT_PREFERENCES: Preferences = {
   terminalTheme: 'dark-lemon',
   enabledAgents: {
     shell: true,
-    wsl: true,
+    cmd: true,
     claude: true,
     codex: true,
     copilot: true,
@@ -1026,6 +1032,7 @@ export const DEFAULT_PREFERENCES: Preferences = {
     wsl: true,
     agentsPanel: true,
     agentTeams: false,
+    terminalAutocomplete: true,
   },
   orchestration: {
     roles: [],
@@ -1155,7 +1162,7 @@ export const PROVIDER_MODELS: Record<BuiltinAgentType, { id: string; label: stri
   grok: [],
   codewhale: [],
   shell: [{ id: 'default', label: 'Shell Padrão' }],
-  wsl: [{ id: 'default', label: 'WSL' }],
+  cmd: [{ id: 'default', label: 'CMD' }],
 }
 
 export type McpScope = 'global' | 'project'

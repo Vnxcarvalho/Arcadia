@@ -24,6 +24,7 @@ const GROUP_OF: Record<FeatureId, GroupId> = {
   wsl: 'workspace',
   agentsPanel: 'agents',
   agentTeams: 'agents',
+  terminalAutocomplete: 'workspace',
 }
 
 const GROUPS: GroupId[] = ['workspace', 'agents', 'others']

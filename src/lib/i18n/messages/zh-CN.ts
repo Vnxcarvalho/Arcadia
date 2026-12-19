@@ -84,8 +84,8 @@ export const zhCN: Record<MessageKey, string> = {
   'walkthrough.appearanceDesc': '主题和界面密度。',
   'walkthrough.appearanceFooter': '立即生效 · 也在偏好设置中。',
   /* ---- agents ---- */
-  'agent.shell.desc': 'PowerShell · 命令提示符',
-  'agent.wsl.desc': '适用于 Linux 的 Windows 子系统',
+  'agent.shell.desc': 'PowerShell',
+  'agent.cmd.desc': 'Windows 命令提示符',
   'agent.claude.desc': 'Anthropic 命令行界面',
   'agent.codex.desc': 'OpenAI 命令行界面',
   'agent.copilot.desc': 'GitHub CLI 代理',
@@ -635,6 +635,11 @@ export const zhCN: Record<MessageKey, string> = {
   'features.agentTeams.description':
     '让 Claude Code 的智能体团队为每位成员在项目中打开一个终端，负责人在左侧，团队成员在右侧。Arcadia 为 Claude Code 终端和普通 shell 提供自带的 tmux；Antigravity 终端则获得 alethe-team 命令，可让它们打开团队；Codex、OpenCode 等其他智能体不受影响。对开启后新打开的终端生效。关闭负责人的终端会一并关闭其团队。',
   'features.agentTeams.keywords': '智能体团队 agent teams claude code tmux 窗格 并行',
+  'features.terminalAutocomplete.title': '终端自动补全（实验性）',
+  'features.terminalAutocomplete.description':
+    '在 PowerShell 或 CMD 终端中输入路径时（例如 cd 之后），显示匹配的文件和文件夹列表。方向键选择条目，Tab 或 Enter 补全。补全文件夹后会接着显示其内容且不预选任何条目，此时按 Enter 运行命令，除非先选择其他条目。Esc 关闭列表。为获取当前文件夹，Arcadia 会在 PowerShell 中加载一个小的提示符钩子，并设置 CMD 的提示符（会替换自定义的 PROMPT）。默认开启。更改对之后新打开的终端生效。',
+  'features.terminalAutocomplete.keywords':
+    '自动补全 建议 路径 cd tab powershell cmd 终端 autocomplete',
   'features.wsl.title': 'WSL 集成',
   'features.wsl.description':
     '在 Windows 上，WSL 发行版中的文件夹会打开该发行版自己的 shell，运行安装在其中的 CLI，并恢复保存在其中的会话。关闭后，所有文件夹都按 Windows 文件夹处理。',
@@ -2518,6 +2523,8 @@ export const zhCN: Record<MessageKey, string> = {
   'xterm.addMarkdownToGroupView': '在组视图中添加 Markdown',
   'xterm.openInFolder': '在文件夹中打开',
   'xterm.copy': '复制',
+  'xterm.autocompleteLabel': '路径建议',
+  'xterm.autocompleteFolder': '文件夹',
   'xterm.scrollToBottom': '跳到末尾',
   'xterm.openInBrowser': '在浏览器中打开',
   'xterm.openInApp': '在应用中打开',
@@ -2632,6 +2639,8 @@ export const zhCN: Record<MessageKey, string> = {
   'prefs.aboutCreatorTitle': '作者',
   'prefs.aboutCreatorDesc': 'Arcadia 由一位开发者设计、开发和维护。',
   'prefs.aboutCreatorPhotoAlt': 'Alan Carvalho',
+  'signature.authoredBy': '作者：{name}',
+  'signature.openGithub': '打开 GitHub 主页',
   'prefs.aboutCreatorRole': '创建者与维护者',
   'prefs.aboutCreatorBio': '为使用编程代理的人开发并维护 Arcadia。',
   'prefs.aboutOlderTitle': '旧版本',

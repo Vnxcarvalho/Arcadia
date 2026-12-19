@@ -68,7 +68,7 @@ function withTimeout<T>(promise: Promise<T>, ms: number, fallback: T): Promise<T
 type CodingAgent = Exclude<AgentType, 'shell'>
 
 const AGENTS: { id: CodingAgent; label: string }[] = ALL_AGENT_TYPES.filter(
-  (id): id is Exclude<BuiltinAgentType, 'shell' | 'wsl'> => !isShellAgentType(id),
+  (id): id is Exclude<BuiltinAgentType, 'shell' | 'cmd'> => !isShellAgentType(id),
 ).map((id) => ({ id, label: AGENT_TYPE_LABELS[id] }))
 
 export function OnboardingModal() {

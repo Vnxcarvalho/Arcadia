@@ -184,3 +184,9 @@
   margin: 0;
   min-width: 0;
 }
+
+.signatureRow {
+  display: flex;
+  justify-content: center;
+  padding: 18px 0 4px;
+}

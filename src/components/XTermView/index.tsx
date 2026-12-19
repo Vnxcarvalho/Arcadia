@@ -36,6 +36,8 @@ import { useProjectsStore } from '../../stores/projectsStore'
 import { useUiStore } from '../../stores/uiStore'
 import { AgentInstallButton } from '../AgentInstall/AgentInstallButton'
 import { DotmCircular2 } from '../ui/dotm-circular-2'
+import { AutocompletePopup } from './AutocompletePopup'
+import type { AutocompleteView, TerminalAutocomplete } from './terminalAutocomplete'
 import {
   type DetectedTerminalLink,
   relativeTerminalPath,
@@ -165,6 +167,8 @@ export function XTermView({
   } | null>(null)
   const [linkActions, setLinkActions] = useState<LinkActionState | null>(null)
   const [dropActive, setDropActive] = useState(false)
+  const [autocomplete, setAutocomplete] = useState<AutocompleteView | null>(null)
+  const autocompleteRef = useRef<TerminalAutocomplete | null>(null)
   const sessionPersistenceKey = sessionKey ?? ptyId
 
   // Bumped on every open and close, so a slow path lookup cannot reopen or retarget the menu.
@@ -407,6 +411,8 @@ export function XTermView({
     setLinkActions,
     setRetryKey,
     setDropActive,
+    autocompleteRef,
+    setAutocomplete,
     showLinkActionsMenu,
     recordPromptInput,
     navigateHistory,
@@ -717,6 +723,15 @@ export function XTermView({
             document.body,
           )
         : null}
+      {autocomplete ? (
+        <AutocompletePopup
+          view={autocomplete}
+          onPick={(index) => {
+            autocompleteRef.current?.accept(index)
+            terminalRef.current?.focus()
+          }}
+        />
+      ) : null}
     </>
   )
 }

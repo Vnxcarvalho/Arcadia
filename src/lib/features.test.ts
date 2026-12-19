@@ -16,6 +16,7 @@ describe('normalizeEnabledFeatures', () => {
       wsl: true,
       agentsPanel: true,
       agentTeams: false,
+      terminalAutocomplete: true,
     })
   })
 
@@ -32,6 +33,7 @@ describe('normalizeEnabledFeatures', () => {
       wsl: true,
       agentsPanel: true,
       agentTeams: false,
+      terminalAutocomplete: true,
     })
   })
 
@@ -48,6 +50,7 @@ describe('normalizeEnabledFeatures', () => {
       wsl: true,
       agentsPanel: true,
       agentTeams: false,
+      terminalAutocomplete: true,
     })
   })
 
@@ -64,7 +67,19 @@ describe('normalizeEnabledFeatures', () => {
       wsl: true,
       agentsPanel: true,
       agentTeams: false,
+      terminalAutocomplete: true,
     })
+  })
+
+  it('turns terminal autocomplete on by default and keeps an explicit off', () => {
+    expect(normalizeEnabledFeatures(undefined).terminalAutocomplete).toBe(true)
+    expect(normalizeEnabledFeatures({ enabledFeatures: { prs: false } }).terminalAutocomplete).toBe(
+      true,
+    )
+    expect(
+      normalizeEnabledFeatures({ enabledFeatures: { terminalAutocomplete: false } })
+        .terminalAutocomplete,
+    ).toBe(false)
   })
 
   it('enables the Agents panel by default and backfills it for existing profiles', () => {

@@ -16,12 +16,24 @@ import type { AgentType } from './types'
 export function ptyLaunchTarget(type: AgentType | null | undefined): {
   command: string | undefined
   launcherOverride: string | undefined
+  shellIntegration: boolean
 } {
   // Plugin-provided agents have a CLI too; only a plain shell tab has none.
   const command = type ? resolveAgentCliCommand(type) : undefined
-  if (command) return { command, launcherOverride: undefined }
+  if (command) return { command, launcherOverride: undefined, shellIntegration: false }
+  const { preferences } = useProjectsStore.getState()
+  // The Command Prompt is a shell tab too, opened directly; the backend finds cmd.exe on PATH.
+  if (type === 'cmd') {
+    return {
+      command: undefined,
+      launcherOverride: 'cmd.exe',
+      shellIntegration: preferences.enabledFeatures.terminalAutocomplete,
+    }
+  }
   return {
     command: undefined,
-    launcherOverride: useProjectsStore.getState().preferences.shellPath ?? undefined,
+    launcherOverride: preferences.shellPath ?? undefined,
+    // The backend only acts on it for a plain PowerShell; any other shell ignores it.
+    shellIntegration: preferences.enabledFeatures.terminalAutocomplete,
   }
 }

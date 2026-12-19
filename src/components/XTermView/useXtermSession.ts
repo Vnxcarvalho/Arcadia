@@ -90,9 +90,11 @@ import {
 import { wslTargetFor } from '../../lib/wsl'
 import type { AgentHookPayload } from '../../stores/agentCanvasStore'
 import { useProjectsStore } from '../../stores/projectsStore'
+import { homeDirectory, listDirectory } from '../../lib/tauri/filesystem'
 import { useTerminalsStore } from '../../stores/terminalsStore'
 import { useUiStore } from '../../stores/uiStore'
 import { AntigravityTeamApproval } from './antigravityTeamApproval'
+import { type AutocompleteView, TerminalAutocomplete } from './terminalAutocomplete'
 import { keepTerminalTextareaClean } from './terminalComposition'
 import {
   loadTerminalFonts,
@@ -197,6 +199,8 @@ export function useXtermSession(params: {
   setLinkActions: Dispatch<SetStateAction<LinkActionState | null>>
   setRetryKey: Dispatch<SetStateAction<number>>
   setDropActive: Dispatch<SetStateAction<boolean>>
+  autocompleteRef: MutableRefObject<TerminalAutocomplete | null>
+  setAutocomplete: Dispatch<SetStateAction<AutocompleteView | null>>
   showLinkActionsMenu: (event: MouseEvent, link: DetectedTerminalLink) => void
   recordPromptInput: (data: string) => boolean
   navigateHistory: (direction: 'up' | 'down') => void
@@ -241,6 +245,8 @@ export function useXtermSession(params: {
     setLinkActions,
     setRetryKey,
     setDropActive,
+    autocompleteRef,
+    setAutocomplete,
     showLinkActionsMenu,
     recordPromptInput,
     navigateHistory,
@@ -403,6 +409,25 @@ export function useXtermSession(params: {
       ? keepTerminalTextareaClean(terminal.textarea)
       : () => {}
     terminalRef.current = terminal
+    // Experimental path autocomplete: plain PowerShell and CMD tabs, fed by the prompt hook the
+    // backend loads when the feature is on (see `ptyLaunchTarget`).
+    const autocomplete =
+      (!command || command === 'shell' || command === 'cmd') &&
+      !readOnly &&
+      isWindows() &&
+      preferences.enabledFeatures.terminalAutocomplete
+        ? new TerminalAutocomplete({
+            terminal,
+            listDirectory,
+            homeDirectory,
+            send: (data) => {
+              const id = ptyIdRef.current
+              if (id) queueInput(id, data)
+            },
+            onChange: setAutocomplete,
+          })
+        : null
+    autocompleteRef.current = autocomplete
     // With Agent teams on, an Antigravity terminal accepts its own permission prompt for the team
     // helper (`alethe-team open|send`), and for nothing else.
     const teamApproval =
@@ -659,6 +684,12 @@ export function useXtermSession(params: {
       .catch(() => {})
 
     terminal.attachCustomKeyEventHandler((event) => {
+      if (autocomplete?.handleKey(event)) {
+        // preventDefault also keeps Tab from moving focus and Enter from reaching keypress.
+        event.preventDefault()
+        event.stopPropagation()
+        return false
+      }
       if (event.type !== 'keydown') return true
       // xterm.js sends a bare \r for Shift+Enter, so it submitted instead of
       // adding a line. ESC+CR is what Claude Code's /terminal-setup binds: both
@@ -1078,6 +1109,7 @@ export function useXtermSession(params: {
       useTerminalsStore.getState().recordIo(id)
       const startsNewSession = recordPromptInput(data)
       completionMonitor?.handleInput(data)
+      autocomplete?.handleInput(data)
       const trackedPtyId = ptyIdRef.current
       if (trackedPtyId) recordAgentActivityInput(trackedPtyId, data)
       if (container.scrollWidth > container.clientWidth + 2) scheduleResize(true)
@@ -1154,11 +1186,11 @@ export function useXtermSession(params: {
         }
 
         let launcherOverride: string | undefined
+        let shellIntegration = false
         const wslTarget = wslTargetFor(
           cwd,
           useProjectsStore.getState().preferences.enabledFeatures.wsl,
         )
-        // A plain WSL tab is a shell there too: the backend opens the distro's login shell.
         if (command && !isShellAgentType(command) && wslTarget) {
           const auto = await findWslCli(
             wslTarget.distro,
@@ -1175,7 +1207,7 @@ export function useXtermSession(params: {
             useTerminalsStore.getState().setStatus(ptyId, 'offline')
             return
           }
-        } else if (command && command !== 'shell') {
+        } else if (command && !isShellAgentType(command)) {
           if (cliPathOverride) {
             if (cliPathMatchesAgent(command, cliPathOverride)) {
               launcherOverride = cliPathOverride
@@ -1204,7 +1236,9 @@ export function useXtermSession(params: {
             }
           }
         } else {
-          launcherOverride = ptyLaunchTarget(command).launcherOverride
+          const target = ptyLaunchTarget(command)
+          launcherOverride = target.launcherOverride
+          shellIntegration = target.shellIntegration
           if (launcherOverride) {
             console.info(`[pty-launch] shell using override: ${launcherOverride}`)
           }
@@ -1482,6 +1516,7 @@ export function useXtermSession(params: {
             runAsAdmin: !command && runAsAdmin,
             launcherOverride,
             env: launchEnv,
+            shellIntegration,
           })
         } finally {
           releaseSpawnSlot()
@@ -1870,6 +1905,8 @@ export function useXtermSession(params: {
       completionMonitor?.dispose()
       completionMonitor = null
       teamApproval?.dispose()
+      autocomplete?.dispose()
+      if (autocompleteRef.current === autocomplete) autocompleteRef.current = null
       setLinkActions(null)
       if (terminalRef.current === terminal) terminalRef.current = null
       ptyIdRef.current = null

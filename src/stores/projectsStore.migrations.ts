@@ -161,7 +161,11 @@ export function normalizePreferences(raw: LegacyPreferences | undefined): Prefer
       ? Math.min(1, Math.max(0.6, rawWindowOpacity))
       : 1,
 
-    enabledAgents: { ...DEFAULT_PREFERENCES.enabledAgents, ...preferences.enabledAgents },
+    enabledAgents: withoutRemovedTerminalType({
+      ...DEFAULT_PREFERENCES.enabledAgents,
+      ...preferences.enabledAgents,
+    }),
+    lastTerminalCreation: migrateTerminalCreationPreset(preferences.lastTerminalCreation),
     customAgents: sanitizeCustomAgents((raw as { customAgents?: unknown })?.customAgents ?? []),
     enabledFeatures: normalizeEnabledFeatures(raw),
     usageAccess: normalizeUsageAccess(raw?.usageAccess),
@@ -513,10 +517,44 @@ function migrateToV8(parsed: any): any {
   }
 }
 
+/** The WSL terminal type was removed; its saved tabs reopen as the default shell. */
+const REMOVED_TERMINAL_TYPE = 'wsl'
+
+function withoutRemovedTerminalType<T>(record: Record<string, T>): Record<string, T> {
+  if (!(REMOVED_TERMINAL_TYPE in record)) return record
+  const { [REMOVED_TERMINAL_TYPE]: _removed, ...rest } = record
+  return rest
+}
+
+function migrateTerminalCreationPreset(
+  preset: Preferences['lastTerminalCreation'] | undefined,
+): Preferences['lastTerminalCreation'] {
+  if (!preset) return preset ?? null
+  if (preset.firstTab?.type !== REMOVED_TERMINAL_TYPE) return preset
+  return { ...preset, firstTab: { ...preset.firstTab, type: 'shell' } }
+}
+
+export function migrateRemovedTerminalTypes(project: Project): Project {
+  const terminals = project.terminals ?? []
+  if (!terminals.some((terminal) => terminal.tabs?.some((tab) => tab.type === REMOVED_TERMINAL_TYPE)))
+    return project
+  return {
+    ...project,
+    terminals: terminals.map((terminal) => ({
+      ...terminal,
+      tabs: terminal.tabs.map((tab) =>
+        tab.type === REMOVED_TERMINAL_TYPE ? { ...tab, type: 'shell' } : tab,
+      ),
+    })),
+  }
+}
+
 /** Migrates older files and normalizes restorable snapshots. */
 export function migrate(parsed: any): ProjectsFile {
   const base = migrateLegacy(parsed.version === 9 ? { ...parsed, version: 8 } : parsed)
-  const projects = base.projects.map((project: Project) => normalizeProjectGrids(project))
+  const projects = base.projects.map((project: Project) =>
+    normalizeProjectGrids(migrateRemovedTerminalTypes(project)),
+  )
   const migrateSnapshot = (snapshot: WorkspaceTab['snapshot'], scoped: boolean) =>
     sanitizeWorkspaceSnapshot(
       {
@@ -538,6 +576,7 @@ export function migrate(parsed: any): ProjectsFile {
     ...base,
     version: 9,
     projects,
+    cliPaths: withoutRemovedTerminalType(base.cliPaths ?? {}),
     preferences: { ...base.preferences, usageAccess: usageAccessOfSavedFile(parsed.preferences) },
     workspace: {
       ...base.workspace,

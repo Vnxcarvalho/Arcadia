@@ -172,7 +172,7 @@ fn describe_project(p: &ProjectRef) -> String {
 }
 
 fn is_shell(agent: &str) -> bool {
-    agent == "shell" || agent == "wsl"
+    agent == "shell" || agent == "cmd"
 }
 
 fn describe_terminal(t: &TerminalRef) -> String {

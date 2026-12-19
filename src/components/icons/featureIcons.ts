@@ -10,6 +10,7 @@ import {
   Sparkles,
   SquareMousePointer,
   SquareTerminal,
+  TextCursorInput,
   Users,
 } from 'lucide-react'
 
@@ -28,4 +29,5 @@ export const FEATURE_ICONS: Record<FeatureId, LucideIcon> = {
   wsl: SquareTerminal,
   agentsPanel: Bot,
   agentTeams: Users,
+  terminalAutocomplete: TextCursorInput,
 }

@@ -340,6 +340,8 @@ pub async fn spawn_pty(
     env: Option<std::collections::HashMap<String, String>>,
     // Set only by orchestrator shells: the line the shell runs and exits with.
     command_line: Option<String>,
+    // Experimental terminal autocomplete: load the prompt hook into a plain PowerShell.
+    shell_integration: Option<bool>,
 ) -> Result<SpawnPtyResponse, String> {
     // OUTRO comando IPC (spawn de outro terminal, poll do GSD Sync, leitura de
 
@@ -401,7 +403,8 @@ pub async fn spawn_pty(
                 .map(str::trim)
                 .filter(|s| !s.is_empty())
                 .map(PathBuf::from)
-                .filter(|p| p.is_file())
+                // A bare name (the CMD tab sends `cmd.exe`) is looked up on PATH.
+                .and_then(|p| if p.is_file() { Some(p) } else { which::which(&p).ok() })
             {
                 Some(override_path.to_string_lossy().to_string())
             } else {
@@ -423,6 +426,9 @@ pub async fn spawn_pty(
                 command_line.as_deref(),
                 run_as_admin.unwrap_or(false),
             )?;
+            if shell_integration.unwrap_or(false) {
+                crate::shell_integration::apply(&mut command);
+            }
             if let Some(extra_env) = env.as_ref() {
                 for (key, value) in extra_env {
                     command.env(key, value);
@@ -999,6 +1005,7 @@ pub async fn restart_pty(
     launcher_override: Option<String>,
     env: Option<HashMap<String, String>>,
     command_line: Option<String>,
+    shell_integration: Option<bool>,
 ) -> Result<SpawnPtyResponse, String> {
     // apagar o scrollback antigo rodava direto no corpo async, fora de
 
@@ -1038,6 +1045,7 @@ pub async fn restart_pty(
         launcher_override,
         env,
         command_line,
+        shell_integration,
     )
     .await
 }

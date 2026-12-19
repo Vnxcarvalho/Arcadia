@@ -858,6 +858,7 @@ pub fn handle(app: &AppHandle, request: &Request) -> Reply {
                     None,
                     None,
                     Some(command_line),
+                    None,
                 ));
                 match spawned {
                     Ok(_) => {

@@ -94,8 +94,8 @@ export const ptBR: Record<MessageKey, string> = {
   'walkthrough.appearanceFooter': 'Aplica na hora · também nas Preferências.',
 
   /* ---- agents ---- */
-  'agent.shell.desc': 'PowerShell · cmd',
-  'agent.wsl.desc': 'Windows Subsystem for Linux',
+  'agent.shell.desc': 'PowerShell',
+  'agent.cmd.desc': 'Prompt de Comando do Windows',
   'agent.claude.desc': 'Anthropic CLI',
   'agent.codex.desc': 'OpenAI CLI',
   'agent.copilot.desc': 'Agente CLI do GitHub',
@@ -702,6 +702,11 @@ export const ptBR: Record<MessageKey, string> = {
     'Faz os times de agentes do Claude Code abrirem um terminal por integrante no projeto, com o líder à esquerda e o time à direita. O Arcadia dá um tmux próprio aos terminais do Claude Code e aos shells comuns. Os terminais do Antigravity ganham um comando alethe-team, para você pedir que abram um time; Codex, OpenCode e os outros agentes não são afetados. Vale para terminais abertos depois de ligar. Fechar o líder fecha o time.',
   'features.agentTeams.keywords':
     'times de agentes claude code teammates tmux paineis swarm paralelo',
+  'features.terminalAutocomplete.title': 'Autocomplete no terminal (experimental)',
+  'features.terminalAutocomplete.description':
+    'Mostra uma lista de arquivos e pastas que combinam com o caminho que você digita num terminal PowerShell ou CMD, como depois de cd. As setas escolhem um item e Tab ou Enter completa. Depois de uma pasta, o conteúdo dela aparece em seguida sem nada escolhido, então o Enter roda o comando, a menos que você escolha outro item. Esc fecha a lista. Para saber a pasta atual, o Arcadia carrega um pequeno gancho no prompt do PowerShell e define o prompt do CMD (substituindo um PROMPT personalizado). Vem ligado por padrão. A mudança vale para terminais abertos depois.',
+  'features.terminalAutocomplete.keywords':
+    'autocomplete autocompletar sugestões caminho cd tab powershell cmd terminal intellisense',
   'features.wsl.title': 'Integração com o WSL',
   'features.wsl.description':
     'No Windows, uma pasta dentro de uma distro WSL abre o shell da própria distro, roda a CLI instalada lá e retoma as sessões guardadas lá. Desligue para tratar toda pasta como pasta do Windows.',
@@ -2886,6 +2891,8 @@ export const ptBR: Record<MessageKey, string> = {
   'xterm.addMarkdownToGroupView': 'Adicionar Markdown à view do grupo',
   'xterm.openInFolder': 'Abrir na pasta',
   'xterm.copy': 'Copiar',
+  'xterm.autocompleteLabel': 'Sugestões de caminho',
+  'xterm.autocompleteFolder': 'pasta',
   'xterm.scrollToBottom': 'Ir para o final',
   'xterm.openInBrowser': 'Abrir no browser',
   'xterm.openInApp': 'Abrir no app',
@@ -3007,6 +3014,8 @@ export const ptBR: Record<MessageKey, string> = {
   'prefs.aboutCreatorTitle': 'Feito por',
   'prefs.aboutCreatorDesc': 'O Arcadia é desenhado, construído e mantido por um desenvolvedor.',
   'prefs.aboutCreatorPhotoAlt': 'Alan Carvalho',
+  'signature.authoredBy': 'Feito por {name}',
+  'signature.openGithub': 'Abrir perfil no GitHub',
   'prefs.aboutCreatorRole': 'Criador e mantenedor',
   'prefs.aboutCreatorBio': 'Constrói e mantém o Arcadia, para quem trabalha com agentes de código.',
   'prefs.aboutOlderTitle': 'Versões anteriores',
