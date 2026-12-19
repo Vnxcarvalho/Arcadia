@@ -536,7 +536,9 @@ function migrateTerminalCreationPreset(
 
 export function migrateRemovedTerminalTypes(project: Project): Project {
   const terminals = project.terminals ?? []
-  if (!terminals.some((terminal) => terminal.tabs?.some((tab) => tab.type === REMOVED_TERMINAL_TYPE)))
+  if (
+    !terminals.some((terminal) => terminal.tabs?.some((tab) => tab.type === REMOVED_TERMINAL_TYPE))
+  )
     return project
   return {
     ...project,
