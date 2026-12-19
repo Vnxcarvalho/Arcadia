@@ -4,19 +4,41 @@
   flex-shrink: 0;
 }
 
-.button {
+.row {
   display: flex;
   align-items: center;
+  transition: background 0.1s ease;
+}
+.row:hover {
+  background: var(--panel-hover);
+}
+
+.button {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
   gap: 10px;
-  width: 100%;
-  padding: 14px 12px;
+  padding: 14px 6px 14px 12px;
   background: transparent;
   text-align: left;
   cursor: pointer;
   transition: background 0.1s ease;
 }
-.button:hover {
-  background: var(--panel-hover);
+.signature {
+  margin: 0 4px;
+}
+
+.gearButton {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-right: 6px;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  cursor: pointer;
 }
 
 .avatar {
@@ -62,14 +84,15 @@
   color: var(--fg-faint);
   flex-shrink: 0;
 }
-.button:hover .gear {
+.gearButton:hover .gear,
+.gearButton:focus-visible .gear {
   color: var(--fg);
 }
 
 :global([data-visual-style='clean']) .button {
   gap: 8px;
   height: 40px;
-  padding: 0 10px;
+  padding: 0 6px 0 10px;
 }
 
 :global([data-visual-style='clean']) .avatar {

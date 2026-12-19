@@ -7,6 +7,7 @@ import { useT } from '../../lib/i18n'
 import { getProfileImageUrl, getProfileInitial } from '../../lib/profile'
 import { useProjectsStore } from '../../stores/projectsStore'
 import { useUiStore } from '../../stores/uiStore'
+import { AuthorSignature } from '../AuthorSignature'
 import { Avatar } from '../ui/Avatar'
 import styles from './UserProfile.module.css'
 
@@ -38,23 +39,33 @@ export function UserProfile() {
 
   return (
     <div ref={ref} className={styles.wrap}>
-      <button
-        type="button"
-        className={styles.button}
-        onClick={() => setOpen((v) => !v)}
-        aria-label={t('profile.menuLabel')}
-        title={displayName}
-      >
-        <Avatar key={avatarUrl} src={avatarUrl} initial={initial} className={styles.avatar} />
-        <span className={styles.identity}>
-          <span className={styles.name}>{displayName}</span>
-          <span className={styles.email}>
-            {t('profile.localAccount')}
-            {activeProfile ? ` · ${activeProfile.name}` : ''}
+      <div className={styles.row}>
+        <button
+          type="button"
+          className={styles.button}
+          onClick={() => setOpen((v) => !v)}
+          aria-label={t('profile.menuLabel')}
+          title={displayName}
+        >
+          <Avatar key={avatarUrl} src={avatarUrl} initial={initial} className={styles.avatar} />
+          <span className={styles.identity}>
+            <span className={styles.name}>{displayName}</span>
+            <span className={styles.email}>
+              {t('profile.localAccount')}
+              {activeProfile ? ` · ${activeProfile.name}` : ''}
+            </span>
           </span>
-        </span>
-        <Settings size={13} className={styles.gear} />
-      </button>
+        </button>
+        <AuthorSignature compact className={styles.signature} />
+        <button
+          type="button"
+          className={styles.gearButton}
+          onClick={() => setOpen((v) => !v)}
+          aria-label={t('profile.menuLabel')}
+        >
+          <Settings size={13} className={styles.gear} />
+        </button>
+      </div>
 
       {open ? (
         <div className={styles.popover} role="menu">

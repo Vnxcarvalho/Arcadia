@@ -31,3 +31,10 @@
 .handle:focus-visible {
   color: var(--fg);
 }
+
+.compact {
+  flex-shrink: 0;
+  color: var(--fg-faint);
+  font-size: 11px;
+  white-space: nowrap;
+}

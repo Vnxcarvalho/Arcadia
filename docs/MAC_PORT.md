@@ -36,6 +36,8 @@ Mac synced through: `v1.7.0` (`80e44a3`)
 
 ## Unreleased
 
+- `pending` · `ui` · feat: show the author signature next to the settings button
+  - Files: `src/components/UserProfile/index.tsx` (profile row split into profile, signature and gear buttons), `src/components/AuthorSignature/index.tsx` (`compact` variant). No persisted data changes.
 - `pending` · `contract` · feat: terminal path autocomplete, CMD terminal and author signature
   - Autocomplete files: `src/components/XTermView/terminalAutocomplete.ts` (parsing, popup controller, Enter/Tab rules), `src-tauri/src/shell_integration.rs` + `src-tauri/assets/shell-integration/powershell.ps1` (PowerShell prompt hook reporting cwd and prompt text via OSC 633 `P;ArcadiaCwd=` / `P;ArcadiaPrompt=`, base64 UTF-8; CMD gets `PROMPT=$P$G$E]633;P;ArcadiaCmdCwd=$P$E\\`, folder as plain text). On the Mac, the equivalent would target zsh.
   - CMD files: `src/lib/types.ts` (`BuiltinAgentType`: `cmd` replaces `wsl`; `cmd` is Windows-only), `src/lib/ptyLaunchTarget.ts`, `src/stores/projectsStore.migrations.ts`, `src-tauri/src/pty.rs` (bare launcher override resolved on PATH).

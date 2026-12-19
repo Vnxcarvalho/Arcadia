@@ -11,6 +11,9 @@ Notable user-facing changes to **Arcadia** are documented here. The format is ba
 ## [Unreleased]
 
 ### Added
+- **Signature in the sidebar.** The profile bar at the bottom of the sidebar shows the author's
+  GitHub handle next to the settings button; it opens the profile, and its tooltip reads "Authored
+  by Alan Carvalho". The settings button there is now a button of its own.
 - **CMD terminal.** A new terminal type opens the Windows Command Prompt (`cmd.exe`). On Windows the
   Shell terminal is now labelled **PowerShell**, which is the one with path autocomplete.
 - **Terminal autocomplete (experimental).** On by default: PowerShell and CMD terminals show the
